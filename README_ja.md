@@ -24,7 +24,7 @@
 ## プロジェクトハイライト
 
 - **統合ブートストラップエントリ**：設定読み込み、ロガー初期化、サービス登録、分散トレーシングを一括カプセル化 — 1回の呼び出しでマイクロサービスを起動
-- **9種のデータベースエンジン**：ClickHouse、Doris、Elasticsearch、OpenSearch、MongoDB、InfluxDB、Cassandra、Ent、GORM など主要データベースをネイティブサポート
+- **17種のデータベースエンジン**：ClickHouse、Doris、Elasticsearch、OpenSearch、Meilisearch、Typesense、Milvus、Qdrant、Weaviate、Chroma、Neo4j、NebulaGraph、MongoDB、InfluxDB、Cassandra、Ent、GORM など主要データベースをネイティブサポート
 - **7種のサービスレジストリ**：Consul、Etcd、Nacos、Zookeeper、Eureka、Polaris、ServiceComb など主要サービスディスカバリコンポーネントを統合
 - **6種のリモート設定センター**：Apollo、Consul KV、Etcd、Nacos、Polaris、Kubernetes ConfigMap のリモート設定管理をサポート
 - **5種のトランスポート層**：Kafka、Asynq、MCP、MQTT、SSE などメッセージング・ストリーミングコンポーネントを内蔵
@@ -93,6 +93,14 @@ kratos-bootstrap/
 │   ├── doris/                          # Apache Doris（OLAP）
 │   ├── elasticsearch/                  # Elasticsearch
 │   ├── opensearch/                     # OpenSearch
+│   ├── meilisearch/                    # Meilisearch（検索エンジン）
+│   ├── typesense/                      # Typesense（検索エンジン）
+│   ├── milvus/                         # Milvus（ベクトルDB）
+│   ├── qdrant/                         # Qdrant（ベクトルDB）
+│   ├── weaviate/                       # Weaviate（ベクトルDB）
+│   ├── chroma/                         # Chroma（ベクトルDB）
+│   ├── neo4j/                          # Neo4j（グラフDB）
+│   ├── nebula/                         # NebulaGraph（グラフDB）
 │   ├── mongodb/                        # MongoDB
 │   ├── influxdb/                       # InfluxDB（時系列DB）
 │   ├── cassandra/                      # Cassandra
@@ -174,6 +182,14 @@ kratos-bootstrap/
 | Apache Doris | OLAP | 高パフォーマンスリアルタイム分析エンジン |
 | Elasticsearch | 検索エンジン | フルテキスト検索 & ログ分析 |
 | OpenSearch | 検索エンジン | Elasticsearch オープンソースフォーク |
+| Meilisearch | 検索エンジン | 軽量・高速全文検索エンジン |
+| Typesense | 検索エンジン | タイポ耐性のある高速検索エンジン |
+| Milvus | ベクトルDB | 分散ベクトル検索・類似度検索 |
+| Qdrant | ベクトルDB | 高性能 Rust ベクトル検索エンジン |
+| Weaviate | ベクトルDB | AI ネイティブベクトルデータベース |
+| Chroma | ベクトルDB | 軽量埋め込みベクトルデータベース |
+| Neo4j | グラフDB | Cypher 対応プロパティグラフDB |
+| NebulaGraph | グラフDB | nGQL 対応分散グラフDB |
 | MongoDB | ドキュメントDB | フレキシブルなドキュメントモデル |
 | InfluxDB | 時系列DB | 時系列データの保存 & クエリ |
 | Cassandra | ワイドカラムDB | 高可用分散ストレージ |

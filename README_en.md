@@ -24,7 +24,7 @@
 ## Highlights
 
 - **Unified Bootstrap Entry**: Encapsulates config loading, logger initialization, service registration, and distributed tracing — launch your microservice in a single call
-- **9 Database Engines**: Native support for ClickHouse, Doris, Elasticsearch, OpenSearch, MongoDB, InfluxDB, Cassandra, Ent, and GORM
+- **17 Database Engines**: Native support for ClickHouse, Doris, Elasticsearch, OpenSearch, Meilisearch, Typesense, Milvus, Qdrant, Weaviate, Chroma, Neo4j, NebulaGraph, MongoDB, InfluxDB, Cassandra, Ent, and GORM
 - **7 Service Registries**: Integrated with Consul, Etcd, Nacos, Zookeeper, Eureka, Polaris, and ServiceComb
 - **6 Remote Config Centers**: Apollo, Consul KV, Etcd, Nacos, Polaris, and Kubernetes ConfigMap
 - **5 Transport Components**: Built-in Kafka, Asynq, MCP, MQTT, and SSE messaging & streaming
@@ -93,6 +93,14 @@ kratos-bootstrap/
 │   ├── doris/                          # Apache Doris (OLAP)
 │   ├── elasticsearch/                  # Elasticsearch
 │   ├── opensearch/                     # OpenSearch
+│   ├── meilisearch/                    # Meilisearch (search engine)
+│   ├── typesense/                      # Typesense (search engine)
+│   ├── milvus/                         # Milvus (vector DB)
+│   ├── qdrant/                         # Qdrant (vector DB)
+│   ├── weaviate/                       # Weaviate (vector DB)
+│   ├── chroma/                         # Chroma (vector DB)
+│   ├── neo4j/                          # Neo4j (graph DB)
+│   ├── nebula/                         # NebulaGraph (graph DB)
 │   ├── mongodb/                        # MongoDB
 │   ├── influxdb/                       # InfluxDB (time-series)
 │   ├── cassandra/                      # Cassandra
@@ -174,6 +182,14 @@ kratos-bootstrap/
 | Apache Doris | OLAP | High-performance real-time analytics engine |
 | Elasticsearch | Search Engine | Full-text search & log analytics |
 | OpenSearch | Search Engine | Open-source Elasticsearch fork |
+| Meilisearch | Search Engine | Lightweight, fast full-text search engine |
+| Typesense | Search Engine | Typo-tolerant high-speed search engine |
+| Milvus | Vector DB | Distributed vector retrieval & similarity search |
+| Qdrant | Vector DB | High-performance Rust vector search engine |
+| Weaviate | Vector DB | AI-native vector database |
+| Chroma | Vector DB | Lightweight embedding vector database |
+| Neo4j | Graph DB | Property graph database with Cypher |
+| NebulaGraph | Graph DB | Distributed graph database with nGQL |
 | MongoDB | Document DB | Flexible document model |
 | InfluxDB | Time-series DB | Time-series data storage & querying |
 | Cassandra | Wide-column DB | Highly available distributed storage |

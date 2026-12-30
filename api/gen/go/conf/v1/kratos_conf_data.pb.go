@@ -35,18 +35,26 @@ type Data struct {
 	Doris         *Data_Doris            `protobuf:"bytes,16,opt,name=doris,proto3,oneof" json:"doris,omitempty"`                 // Doris数据库
 	// OLAP 引擎选择：doris（默认）/ clickhouse —— 决定应用侧数据链路使用哪个引擎，
 	// 由应用在装配期消费（kratos-bootstrap 本身不消费此字段）
-	OlapEngine    *string          `protobuf:"bytes,200,opt,name=olap_engine,json=olapEngine,proto3,oneof" json:"olap_engine,omitempty"`
-	Snowflake     *Data_Snowflake  `protobuf:"bytes,17,opt,name=snowflake,proto3,oneof" json:"snowflake,omitempty"`   // Snowflake数据库
-	Duckdb        *Data_DuckDB     `protobuf:"bytes,18,opt,name=duckdb,proto3,oneof" json:"duckdb,omitempty"`         // DuckDB数据库
-	Opensearch    *Data_OpenSearch `protobuf:"bytes,19,opt,name=opensearch,proto3,oneof" json:"opensearch,omitempty"` // OpenSearch数据库
-	Kafka         *Data_Kafka      `protobuf:"bytes,30,opt,name=kafka,proto3,oneof" json:"kafka,omitempty"`           // Kafka服务
-	Rabbitmq      *Data_RabbitMQ   `protobuf:"bytes,31,opt,name=rabbitmq,proto3,oneof" json:"rabbitmq,omitempty"`     // RabbitMQ服务
-	Mqtt          *Data_Mqtt       `protobuf:"bytes,32,opt,name=mqtt,proto3,oneof" json:"mqtt,omitempty"`             // MQTT服务
-	Activemq      *Data_ActiveMQ   `protobuf:"bytes,33,opt,name=activemq,proto3,oneof" json:"activemq,omitempty"`     // ActiveMQ
-	Nats          *Data_NATS       `protobuf:"bytes,34,opt,name=nats,proto3,oneof" json:"nats,omitempty"`             // NATS
-	Nsq           *Data_NSQ        `protobuf:"bytes,35,opt,name=nsq,proto3,oneof" json:"nsq,omitempty"`               // NATS
-	Pulsar        *Data_Pulsar     `protobuf:"bytes,36,opt,name=pulsar,proto3,oneof" json:"pulsar,omitempty"`         // Pulsar
-	Rocketmq      *Data_RocketMQ   `protobuf:"bytes,38,opt,name=rocketmq,proto3,oneof" json:"rocketmq,omitempty"`     // RocketMQ
+	OlapEngine    *string           `protobuf:"bytes,200,opt,name=olap_engine,json=olapEngine,proto3,oneof" json:"olap_engine,omitempty"`
+	Snowflake     *Data_Snowflake   `protobuf:"bytes,17,opt,name=snowflake,proto3,oneof" json:"snowflake,omitempty"`     // Snowflake数据库
+	Duckdb        *Data_DuckDB      `protobuf:"bytes,18,opt,name=duckdb,proto3,oneof" json:"duckdb,omitempty"`           // DuckDB数据库
+	Opensearch    *Data_OpenSearch  `protobuf:"bytes,19,opt,name=opensearch,proto3,oneof" json:"opensearch,omitempty"`   // OpenSearch数据库
+	Meilisearch   *Data_Meilisearch `protobuf:"bytes,20,opt,name=meilisearch,proto3,oneof" json:"meilisearch,omitempty"` // Meilisearch搜索引擎
+	Typesense     *Data_Typesense   `protobuf:"bytes,21,opt,name=typesense,proto3,oneof" json:"typesense,omitempty"`     // Typesense搜索引擎
+	Milvus        *Data_Milvus      `protobuf:"bytes,22,opt,name=milvus,proto3,oneof" json:"milvus,omitempty"`           // Milvus向量数据库
+	Qdrant        *Data_Qdrant      `protobuf:"bytes,23,opt,name=qdrant,proto3,oneof" json:"qdrant,omitempty"`           // Qdrant向量数据库
+	Weaviate      *Data_Weaviate    `protobuf:"bytes,24,opt,name=weaviate,proto3,oneof" json:"weaviate,omitempty"`       // Weaviate向量数据库
+	Chroma        *Data_Chroma      `protobuf:"bytes,25,opt,name=chroma,proto3,oneof" json:"chroma,omitempty"`           // Chroma向量数据库
+	Neo4J         *Data_Neo4J       `protobuf:"bytes,26,opt,name=neo4j,proto3,oneof" json:"neo4j,omitempty"`             // Neo4j图数据库
+	Nebula        *Data_Nebula      `protobuf:"bytes,27,opt,name=nebula,proto3,oneof" json:"nebula,omitempty"`           // NebulaGraph图数据库
+	Kafka         *Data_Kafka       `protobuf:"bytes,30,opt,name=kafka,proto3,oneof" json:"kafka,omitempty"`             // Kafka服务
+	Rabbitmq      *Data_RabbitMQ    `protobuf:"bytes,31,opt,name=rabbitmq,proto3,oneof" json:"rabbitmq,omitempty"`       // RabbitMQ服务
+	Mqtt          *Data_Mqtt        `protobuf:"bytes,32,opt,name=mqtt,proto3,oneof" json:"mqtt,omitempty"`               // MQTT服务
+	Activemq      *Data_ActiveMQ    `protobuf:"bytes,33,opt,name=activemq,proto3,oneof" json:"activemq,omitempty"`       // ActiveMQ
+	Nats          *Data_NATS        `protobuf:"bytes,34,opt,name=nats,proto3,oneof" json:"nats,omitempty"`               // NATS
+	Nsq           *Data_NSQ         `protobuf:"bytes,35,opt,name=nsq,proto3,oneof" json:"nsq,omitempty"`                 // NATS
+	Pulsar        *Data_Pulsar      `protobuf:"bytes,36,opt,name=pulsar,proto3,oneof" json:"pulsar,omitempty"`           // Pulsar
+	Rocketmq      *Data_RocketMQ    `protobuf:"bytes,38,opt,name=rocketmq,proto3,oneof" json:"rocketmq,omitempty"`       // RocketMQ
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -161,6 +169,62 @@ func (x *Data) GetDuckdb() *Data_DuckDB {
 func (x *Data) GetOpensearch() *Data_OpenSearch {
 	if x != nil {
 		return x.Opensearch
+	}
+	return nil
+}
+
+func (x *Data) GetMeilisearch() *Data_Meilisearch {
+	if x != nil {
+		return x.Meilisearch
+	}
+	return nil
+}
+
+func (x *Data) GetTypesense() *Data_Typesense {
+	if x != nil {
+		return x.Typesense
+	}
+	return nil
+}
+
+func (x *Data) GetMilvus() *Data_Milvus {
+	if x != nil {
+		return x.Milvus
+	}
+	return nil
+}
+
+func (x *Data) GetQdrant() *Data_Qdrant {
+	if x != nil {
+		return x.Qdrant
+	}
+	return nil
+}
+
+func (x *Data) GetWeaviate() *Data_Weaviate {
+	if x != nil {
+		return x.Weaviate
+	}
+	return nil
+}
+
+func (x *Data) GetChroma() *Data_Chroma {
+	if x != nil {
+		return x.Chroma
+	}
+	return nil
+}
+
+func (x *Data) GetNeo4J() *Data_Neo4J {
+	if x != nil {
+		return x.Neo4J
+	}
+	return nil
+}
+
+func (x *Data) GetNebula() *Data_Nebula {
+	if x != nil {
+		return x.Nebula
 	}
 	return nil
 }
@@ -1801,6 +1865,638 @@ func (x *Data_DuckDB) GetTls() *TLS {
 	return nil
 }
 
+// Meilisearch
+type Data_Meilisearch struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Host          *string                `protobuf:"bytes,1,opt,name=host,proto3,oneof" json:"host,omitempty"`                                         // 服务地址（含 scheme），例如 "http://127.0.0.1:7700"
+	ApiKey        *string                `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3,oneof" json:"api_key,omitempty"`                       // API Key（master key 或受限 key）
+	PrimaryKey    *string                `protobuf:"bytes,3,opt,name=primary_key,json=primaryKey,proto3,oneof" json:"primary_key,omitempty"`           // 模块级默认文档主键字段名（默认 "id"）
+	WaitForWrite  *bool                  `protobuf:"varint,10,opt,name=wait_for_write,json=waitForWrite,proto3,oneof" json:"wait_for_write,omitempty"` // 写入是否等待任务终态（默认 true）
+	WaitInterval  *durationpb.Duration   `protobuf:"bytes,11,opt,name=wait_interval,json=waitInterval,proto3,oneof" json:"wait_interval,omitempty"`    // 任务轮询间隔（默认 50ms）
+	WaitTimeout   *durationpb.Duration   `protobuf:"bytes,12,opt,name=wait_timeout,json=waitTimeout,proto3,oneof" json:"wait_timeout,omitempty"`       // 等待任务终态超时时间（默认 30s）
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Data_Meilisearch) Reset() {
+	*x = Data_Meilisearch{}
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Data_Meilisearch) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Data_Meilisearch) ProtoMessage() {}
+
+func (x *Data_Meilisearch) ProtoReflect() protoreflect.Message {
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Data_Meilisearch.ProtoReflect.Descriptor instead.
+func (*Data_Meilisearch) Descriptor() ([]byte, []int) {
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 11}
+}
+
+func (x *Data_Meilisearch) GetHost() string {
+	if x != nil && x.Host != nil {
+		return *x.Host
+	}
+	return ""
+}
+
+func (x *Data_Meilisearch) GetApiKey() string {
+	if x != nil && x.ApiKey != nil {
+		return *x.ApiKey
+	}
+	return ""
+}
+
+func (x *Data_Meilisearch) GetPrimaryKey() string {
+	if x != nil && x.PrimaryKey != nil {
+		return *x.PrimaryKey
+	}
+	return ""
+}
+
+func (x *Data_Meilisearch) GetWaitForWrite() bool {
+	if x != nil && x.WaitForWrite != nil {
+		return *x.WaitForWrite
+	}
+	return false
+}
+
+func (x *Data_Meilisearch) GetWaitInterval() *durationpb.Duration {
+	if x != nil {
+		return x.WaitInterval
+	}
+	return nil
+}
+
+func (x *Data_Meilisearch) GetWaitTimeout() *durationpb.Duration {
+	if x != nil {
+		return x.WaitTimeout
+	}
+	return nil
+}
+
+// Typesense
+type Data_Typesense struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Host                *string                `protobuf:"bytes,1,opt,name=host,proto3,oneof" json:"host,omitempty"`                                                           // 服务地址（含 scheme；单节点模式），例如 "http://127.0.0.1:8108"
+	NearestNode         *string                `protobuf:"bytes,2,opt,name=nearest_node,json=nearestNode,proto3,oneof" json:"nearest_node,omitempty"`                          // 就近节点地址
+	Nodes               []string               `protobuf:"bytes,3,rep,name=nodes,proto3" json:"nodes,omitempty"`                                                               // 多节点地址列表（集群模式；与 host 互斥，优先 nodes）
+	ApiKey              *string                `protobuf:"bytes,4,opt,name=api_key,json=apiKey,proto3,oneof" json:"api_key,omitempty"`                                         // API Key
+	NumRetries          *int32                 `protobuf:"varint,10,opt,name=num_retries,json=numRetries,proto3,oneof" json:"num_retries,omitempty"`                           // 请求重试次数
+	RetryInterval       *durationpb.Duration   `protobuf:"bytes,11,opt,name=retry_interval,json=retryInterval,proto3,oneof" json:"retry_interval,omitempty"`                   // 重试间隔
+	HealthcheckInterval *durationpb.Duration   `protobuf:"bytes,12,opt,name=healthcheck_interval,json=healthcheckInterval,proto3,oneof" json:"healthcheck_interval,omitempty"` // 节点健康检查间隔
+	ConnectionTimeout   *durationpb.Duration   `protobuf:"bytes,13,opt,name=connection_timeout,json=connectionTimeout,proto3,oneof" json:"connection_timeout,omitempty"`       // 连接超时时间
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *Data_Typesense) Reset() {
+	*x = Data_Typesense{}
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Data_Typesense) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Data_Typesense) ProtoMessage() {}
+
+func (x *Data_Typesense) ProtoReflect() protoreflect.Message {
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Data_Typesense.ProtoReflect.Descriptor instead.
+func (*Data_Typesense) Descriptor() ([]byte, []int) {
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 12}
+}
+
+func (x *Data_Typesense) GetHost() string {
+	if x != nil && x.Host != nil {
+		return *x.Host
+	}
+	return ""
+}
+
+func (x *Data_Typesense) GetNearestNode() string {
+	if x != nil && x.NearestNode != nil {
+		return *x.NearestNode
+	}
+	return ""
+}
+
+func (x *Data_Typesense) GetNodes() []string {
+	if x != nil {
+		return x.Nodes
+	}
+	return nil
+}
+
+func (x *Data_Typesense) GetApiKey() string {
+	if x != nil && x.ApiKey != nil {
+		return *x.ApiKey
+	}
+	return ""
+}
+
+func (x *Data_Typesense) GetNumRetries() int32 {
+	if x != nil && x.NumRetries != nil {
+		return *x.NumRetries
+	}
+	return 0
+}
+
+func (x *Data_Typesense) GetRetryInterval() *durationpb.Duration {
+	if x != nil {
+		return x.RetryInterval
+	}
+	return nil
+}
+
+func (x *Data_Typesense) GetHealthcheckInterval() *durationpb.Duration {
+	if x != nil {
+		return x.HealthcheckInterval
+	}
+	return nil
+}
+
+func (x *Data_Typesense) GetConnectionTimeout() *durationpb.Duration {
+	if x != nil {
+		return x.ConnectionTimeout
+	}
+	return nil
+}
+
+// Milvus
+type Data_Milvus struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Address       *string                `protobuf:"bytes,1,opt,name=address,proto3,oneof" json:"address,omitempty"`             // 服务地址，例如 "localhost:19530"
+	Username      *string                `protobuf:"bytes,2,opt,name=username,proto3,oneof" json:"username,omitempty"`           // 用户名
+	Password      *string                `protobuf:"bytes,3,opt,name=password,proto3,oneof" json:"password,omitempty"`           // 密码
+	ApiKey        *string                `protobuf:"bytes,4,opt,name=api_key,json=apiKey,proto3,oneof" json:"api_key,omitempty"` // API Key
+	DbName        *string                `protobuf:"bytes,5,opt,name=db_name,json=dbName,proto3,oneof" json:"db_name,omitempty"` // 数据库名称
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Data_Milvus) Reset() {
+	*x = Data_Milvus{}
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Data_Milvus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Data_Milvus) ProtoMessage() {}
+
+func (x *Data_Milvus) ProtoReflect() protoreflect.Message {
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Data_Milvus.ProtoReflect.Descriptor instead.
+func (*Data_Milvus) Descriptor() ([]byte, []int) {
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 13}
+}
+
+func (x *Data_Milvus) GetAddress() string {
+	if x != nil && x.Address != nil {
+		return *x.Address
+	}
+	return ""
+}
+
+func (x *Data_Milvus) GetUsername() string {
+	if x != nil && x.Username != nil {
+		return *x.Username
+	}
+	return ""
+}
+
+func (x *Data_Milvus) GetPassword() string {
+	if x != nil && x.Password != nil {
+		return *x.Password
+	}
+	return ""
+}
+
+func (x *Data_Milvus) GetApiKey() string {
+	if x != nil && x.ApiKey != nil {
+		return *x.ApiKey
+	}
+	return ""
+}
+
+func (x *Data_Milvus) GetDbName() string {
+	if x != nil && x.DbName != nil {
+		return *x.DbName
+	}
+	return ""
+}
+
+// Qdrant
+type Data_Qdrant struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Host          *string                `protobuf:"bytes,1,opt,name=host,proto3,oneof" json:"host,omitempty"`                    // 主机地址，例如 "localhost"
+	Port          *int32                 `protobuf:"varint,2,opt,name=port,proto3,oneof" json:"port,omitempty"`                   // gRPC 端口，例如 6334
+	ApiKey        *string                `protobuf:"bytes,3,opt,name=api_key,json=apiKey,proto3,oneof" json:"api_key,omitempty"`  // API Key
+	UseTls        *bool                  `protobuf:"varint,4,opt,name=use_tls,json=useTls,proto3,oneof" json:"use_tls,omitempty"` // 是否启用 TLS
+	Tls           *TLS                   `protobuf:"bytes,70,opt,name=tls,proto3,oneof" json:"tls,omitempty"`                     // TLS配置
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Data_Qdrant) Reset() {
+	*x = Data_Qdrant{}
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Data_Qdrant) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Data_Qdrant) ProtoMessage() {}
+
+func (x *Data_Qdrant) ProtoReflect() protoreflect.Message {
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Data_Qdrant.ProtoReflect.Descriptor instead.
+func (*Data_Qdrant) Descriptor() ([]byte, []int) {
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 14}
+}
+
+func (x *Data_Qdrant) GetHost() string {
+	if x != nil && x.Host != nil {
+		return *x.Host
+	}
+	return ""
+}
+
+func (x *Data_Qdrant) GetPort() int32 {
+	if x != nil && x.Port != nil {
+		return *x.Port
+	}
+	return 0
+}
+
+func (x *Data_Qdrant) GetApiKey() string {
+	if x != nil && x.ApiKey != nil {
+		return *x.ApiKey
+	}
+	return ""
+}
+
+func (x *Data_Qdrant) GetUseTls() bool {
+	if x != nil && x.UseTls != nil {
+		return *x.UseTls
+	}
+	return false
+}
+
+func (x *Data_Qdrant) GetTls() *TLS {
+	if x != nil {
+		return x.Tls
+	}
+	return nil
+}
+
+// Weaviate
+type Data_Weaviate struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Host          *string                `protobuf:"bytes,1,opt,name=host,proto3,oneof" json:"host,omitempty"`                                                                           // 服务地址，例如 "localhost:8080"
+	Scheme        *string                `protobuf:"bytes,2,opt,name=scheme,proto3,oneof" json:"scheme,omitempty"`                                                                       // 协议：http、https
+	Headers       map[string]string      `protobuf:"bytes,3,rep,name=headers,proto3" json:"headers,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"` // 自定义请求头（如鉴权头）
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Data_Weaviate) Reset() {
+	*x = Data_Weaviate{}
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Data_Weaviate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Data_Weaviate) ProtoMessage() {}
+
+func (x *Data_Weaviate) ProtoReflect() protoreflect.Message {
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Data_Weaviate.ProtoReflect.Descriptor instead.
+func (*Data_Weaviate) Descriptor() ([]byte, []int) {
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 15}
+}
+
+func (x *Data_Weaviate) GetHost() string {
+	if x != nil && x.Host != nil {
+		return *x.Host
+	}
+	return ""
+}
+
+func (x *Data_Weaviate) GetScheme() string {
+	if x != nil && x.Scheme != nil {
+		return *x.Scheme
+	}
+	return ""
+}
+
+func (x *Data_Weaviate) GetHeaders() map[string]string {
+	if x != nil {
+		return x.Headers
+	}
+	return nil
+}
+
+// Chroma
+type Data_Chroma struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Host          *string                `protobuf:"bytes,1,opt,name=host,proto3,oneof" json:"host,omitempty"`                   // 服务地址（含 scheme），例如 "http://127.0.0.1:8000"
+	ApiKey        *string                `protobuf:"bytes,2,opt,name=api_key,json=apiKey,proto3,oneof" json:"api_key,omitempty"` // Bearer API Key
+	Tenant        *string                `protobuf:"bytes,3,opt,name=tenant,proto3,oneof" json:"tenant,omitempty"`               // 工作租户（默认 "default_tenant"）
+	Database      *string                `protobuf:"bytes,4,opt,name=database,proto3,oneof" json:"database,omitempty"`           // 工作数据库（默认 "default_database"）
+	Timeout       *durationpb.Duration   `protobuf:"bytes,10,opt,name=timeout,proto3,oneof" json:"timeout,omitempty"`            // 请求超时时间
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Data_Chroma) Reset() {
+	*x = Data_Chroma{}
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Data_Chroma) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Data_Chroma) ProtoMessage() {}
+
+func (x *Data_Chroma) ProtoReflect() protoreflect.Message {
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Data_Chroma.ProtoReflect.Descriptor instead.
+func (*Data_Chroma) Descriptor() ([]byte, []int) {
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 16}
+}
+
+func (x *Data_Chroma) GetHost() string {
+	if x != nil && x.Host != nil {
+		return *x.Host
+	}
+	return ""
+}
+
+func (x *Data_Chroma) GetApiKey() string {
+	if x != nil && x.ApiKey != nil {
+		return *x.ApiKey
+	}
+	return ""
+}
+
+func (x *Data_Chroma) GetTenant() string {
+	if x != nil && x.Tenant != nil {
+		return *x.Tenant
+	}
+	return ""
+}
+
+func (x *Data_Chroma) GetDatabase() string {
+	if x != nil && x.Database != nil {
+		return *x.Database
+	}
+	return ""
+}
+
+func (x *Data_Chroma) GetTimeout() *durationpb.Duration {
+	if x != nil {
+		return x.Timeout
+	}
+	return nil
+}
+
+// Neo4j
+type Data_Neo4J struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Uri           *string                `protobuf:"bytes,1,opt,name=uri,proto3,oneof" json:"uri,omitempty"`           // 连接 URI，例如 "bolt://localhost:7687"
+	Username      *string                `protobuf:"bytes,2,opt,name=username,proto3,oneof" json:"username,omitempty"` // 用户名
+	Password      *string                `protobuf:"bytes,3,opt,name=password,proto3,oneof" json:"password,omitempty"` // 密码
+	Realm         *string                `protobuf:"bytes,4,opt,name=realm,proto3,oneof" json:"realm,omitempty"`       // 认证域
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Data_Neo4J) Reset() {
+	*x = Data_Neo4J{}
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Data_Neo4J) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Data_Neo4J) ProtoMessage() {}
+
+func (x *Data_Neo4J) ProtoReflect() protoreflect.Message {
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Data_Neo4J.ProtoReflect.Descriptor instead.
+func (*Data_Neo4J) Descriptor() ([]byte, []int) {
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 17}
+}
+
+func (x *Data_Neo4J) GetUri() string {
+	if x != nil && x.Uri != nil {
+		return *x.Uri
+	}
+	return ""
+}
+
+func (x *Data_Neo4J) GetUsername() string {
+	if x != nil && x.Username != nil {
+		return *x.Username
+	}
+	return ""
+}
+
+func (x *Data_Neo4J) GetPassword() string {
+	if x != nil && x.Password != nil {
+		return *x.Password
+	}
+	return ""
+}
+
+func (x *Data_Neo4J) GetRealm() string {
+	if x != nil && x.Realm != nil {
+		return *x.Realm
+	}
+	return ""
+}
+
+// NebulaGraph
+type Data_Nebula struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Hosts           []string               `protobuf:"bytes,1,rep,name=hosts,proto3" json:"hosts,omitempty"`                                                        // 服务地址列表，例如 ["127.0.0.1:9669"]
+	Username        *string                `protobuf:"bytes,2,opt,name=username,proto3,oneof" json:"username,omitempty"`                                            // 用户名
+	Password        *string                `protobuf:"bytes,3,opt,name=password,proto3,oneof" json:"password,omitempty"`                                            // 密码
+	Space           *string                `protobuf:"bytes,4,opt,name=space,proto3,oneof" json:"space,omitempty"`                                                  // 工作图空间
+	Timeout         *durationpb.Duration   `protobuf:"bytes,10,opt,name=timeout,proto3,oneof" json:"timeout,omitempty"`                                             // 连接/读超时时间
+	MaxConnPoolSize *int32                 `protobuf:"varint,11,opt,name=max_conn_pool_size,json=maxConnPoolSize,proto3,oneof" json:"max_conn_pool_size,omitempty"` // 连接池上限
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *Data_Nebula) Reset() {
+	*x = Data_Nebula{}
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Data_Nebula) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Data_Nebula) ProtoMessage() {}
+
+func (x *Data_Nebula) ProtoReflect() protoreflect.Message {
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Data_Nebula.ProtoReflect.Descriptor instead.
+func (*Data_Nebula) Descriptor() ([]byte, []int) {
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 18}
+}
+
+func (x *Data_Nebula) GetHosts() []string {
+	if x != nil {
+		return x.Hosts
+	}
+	return nil
+}
+
+func (x *Data_Nebula) GetUsername() string {
+	if x != nil && x.Username != nil {
+		return *x.Username
+	}
+	return ""
+}
+
+func (x *Data_Nebula) GetPassword() string {
+	if x != nil && x.Password != nil {
+		return *x.Password
+	}
+	return ""
+}
+
+func (x *Data_Nebula) GetSpace() string {
+	if x != nil && x.Space != nil {
+		return *x.Space
+	}
+	return ""
+}
+
+func (x *Data_Nebula) GetTimeout() *durationpb.Duration {
+	if x != nil {
+		return x.Timeout
+	}
+	return nil
+}
+
+func (x *Data_Nebula) GetMaxConnPoolSize() int32 {
+	if x != nil && x.MaxConnPoolSize != nil {
+		return *x.MaxConnPoolSize
+	}
+	return 0
+}
+
 // Kafka
 type Data_Kafka struct {
 	state                  protoimpl.MessageState `protogen:"open.v1"`
@@ -1819,7 +2515,7 @@ type Data_Kafka struct {
 
 func (x *Data_Kafka) Reset() {
 	*x = Data_Kafka{}
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[12]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1831,7 +2527,7 @@ func (x *Data_Kafka) String() string {
 func (*Data_Kafka) ProtoMessage() {}
 
 func (x *Data_Kafka) ProtoReflect() protoreflect.Message {
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[12]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1844,7 +2540,7 @@ func (x *Data_Kafka) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Data_Kafka.ProtoReflect.Descriptor instead.
 func (*Data_Kafka) Descriptor() ([]byte, []int) {
-	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 11}
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 19}
 }
 
 func (x *Data_Kafka) GetEndpoints() []string {
@@ -1920,7 +2616,7 @@ type Data_RabbitMQ struct {
 
 func (x *Data_RabbitMQ) Reset() {
 	*x = Data_RabbitMQ{}
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[13]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1932,7 +2628,7 @@ func (x *Data_RabbitMQ) String() string {
 func (*Data_RabbitMQ) ProtoMessage() {}
 
 func (x *Data_RabbitMQ) ProtoReflect() protoreflect.Message {
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[13]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1945,7 +2641,7 @@ func (x *Data_RabbitMQ) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Data_RabbitMQ.ProtoReflect.Descriptor instead.
 func (*Data_RabbitMQ) Descriptor() ([]byte, []int) {
-	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 12}
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 20}
 }
 
 func (x *Data_RabbitMQ) GetEndpoints() []string {
@@ -1966,7 +2662,7 @@ type Data_Mqtt struct {
 
 func (x *Data_Mqtt) Reset() {
 	*x = Data_Mqtt{}
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[14]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1978,7 +2674,7 @@ func (x *Data_Mqtt) String() string {
 func (*Data_Mqtt) ProtoMessage() {}
 
 func (x *Data_Mqtt) ProtoReflect() protoreflect.Message {
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[14]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1991,7 +2687,7 @@ func (x *Data_Mqtt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Data_Mqtt.ProtoReflect.Descriptor instead.
 func (*Data_Mqtt) Descriptor() ([]byte, []int) {
-	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 13}
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 21}
 }
 
 func (x *Data_Mqtt) GetEndpoint() string {
@@ -2018,7 +2714,7 @@ type Data_ActiveMQ struct {
 
 func (x *Data_ActiveMQ) Reset() {
 	*x = Data_ActiveMQ{}
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[15]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2030,7 +2726,7 @@ func (x *Data_ActiveMQ) String() string {
 func (*Data_ActiveMQ) ProtoMessage() {}
 
 func (x *Data_ActiveMQ) ProtoReflect() protoreflect.Message {
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[15]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2043,7 +2739,7 @@ func (x *Data_ActiveMQ) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Data_ActiveMQ.ProtoReflect.Descriptor instead.
 func (*Data_ActiveMQ) Descriptor() ([]byte, []int) {
-	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 14}
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 22}
 }
 
 func (x *Data_ActiveMQ) GetEndpoint() string {
@@ -2070,7 +2766,7 @@ type Data_NATS struct {
 
 func (x *Data_NATS) Reset() {
 	*x = Data_NATS{}
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[16]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2082,7 +2778,7 @@ func (x *Data_NATS) String() string {
 func (*Data_NATS) ProtoMessage() {}
 
 func (x *Data_NATS) ProtoReflect() protoreflect.Message {
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[16]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2095,7 +2791,7 @@ func (x *Data_NATS) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Data_NATS.ProtoReflect.Descriptor instead.
 func (*Data_NATS) Descriptor() ([]byte, []int) {
-	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 15}
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 23}
 }
 
 func (x *Data_NATS) GetEndpoint() string {
@@ -2122,7 +2818,7 @@ type Data_NSQ struct {
 
 func (x *Data_NSQ) Reset() {
 	*x = Data_NSQ{}
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[17]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2134,7 +2830,7 @@ func (x *Data_NSQ) String() string {
 func (*Data_NSQ) ProtoMessage() {}
 
 func (x *Data_NSQ) ProtoReflect() protoreflect.Message {
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[17]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2147,7 +2843,7 @@ func (x *Data_NSQ) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Data_NSQ.ProtoReflect.Descriptor instead.
 func (*Data_NSQ) Descriptor() ([]byte, []int) {
-	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 16}
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 24}
 }
 
 func (x *Data_NSQ) GetEndpoint() string {
@@ -2174,7 +2870,7 @@ type Data_Pulsar struct {
 
 func (x *Data_Pulsar) Reset() {
 	*x = Data_Pulsar{}
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[18]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2186,7 +2882,7 @@ func (x *Data_Pulsar) String() string {
 func (*Data_Pulsar) ProtoMessage() {}
 
 func (x *Data_Pulsar) ProtoReflect() protoreflect.Message {
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[18]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2199,7 +2895,7 @@ func (x *Data_Pulsar) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Data_Pulsar.ProtoReflect.Descriptor instead.
 func (*Data_Pulsar) Descriptor() ([]byte, []int) {
-	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 17}
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 25}
 }
 
 func (x *Data_Pulsar) GetEndpoint() string {
@@ -2235,7 +2931,7 @@ type Data_RocketMQ struct {
 
 func (x *Data_RocketMQ) Reset() {
 	*x = Data_RocketMQ{}
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[19]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2247,7 +2943,7 @@ func (x *Data_RocketMQ) String() string {
 func (*Data_RocketMQ) ProtoMessage() {}
 
 func (x *Data_RocketMQ) ProtoReflect() protoreflect.Message {
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[19]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2260,7 +2956,7 @@ func (x *Data_RocketMQ) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Data_RocketMQ.ProtoReflect.Descriptor instead.
 func (*Data_RocketMQ) Descriptor() ([]byte, []int) {
-	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 18}
+	return file_conf_v1_kratos_conf_data_proto_rawDescGZIP(), []int{0, 26}
 }
 
 func (x *Data_RocketMQ) GetVersion() string {
@@ -2353,7 +3049,7 @@ type Data_Doris_StreamLoad struct {
 
 func (x *Data_Doris_StreamLoad) Reset() {
 	*x = Data_Doris_StreamLoad{}
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[21]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2365,7 +3061,7 @@ func (x *Data_Doris_StreamLoad) String() string {
 func (*Data_Doris_StreamLoad) ProtoMessage() {}
 
 func (x *Data_Doris_StreamLoad) ProtoReflect() protoreflect.Message {
-	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[21]
+	mi := &file_conf_v1_kratos_conf_data_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2420,7 +3116,7 @@ var File_conf_v1_kratos_conf_data_proto protoreflect.FileDescriptor
 
 const file_conf_v1_kratos_conf_data_proto_rawDesc = "" +
 	"\n" +
-	"\x1econf/v1/kratos_conf_data.proto\x12\x04conf\x1a\x1dconf/v1/kratos_conf_tls.proto\x1a\x1egoogle/protobuf/duration.proto\"\xaa[\n" +
+	"\x1econf/v1/kratos_conf_data.proto\x12\x04conf\x1a\x1dconf/v1/kratos_conf_tls.proto\x1a\x1egoogle/protobuf/duration.proto\"\xfcp\n" +
 	"\x04Data\x124\n" +
 	"\bdatabase\x18\x01 \x01(\v2\x13.conf.Data.DatabaseH\x00R\bdatabase\x88\x01\x01\x12+\n" +
 	"\x05redis\x18\n" +
@@ -2440,15 +3136,23 @@ const file_conf_v1_kratos_conf_data_proto_rawDesc = "" +
 	"R\x06duckdb\x88\x01\x01\x12:\n" +
 	"\n" +
 	"opensearch\x18\x13 \x01(\v2\x15.conf.Data.OpenSearchH\vR\n" +
-	"opensearch\x88\x01\x01\x12+\n" +
-	"\x05kafka\x18\x1e \x01(\v2\x10.conf.Data.KafkaH\fR\x05kafka\x88\x01\x01\x124\n" +
-	"\brabbitmq\x18\x1f \x01(\v2\x13.conf.Data.RabbitMQH\rR\brabbitmq\x88\x01\x01\x12(\n" +
-	"\x04mqtt\x18  \x01(\v2\x0f.conf.Data.MqttH\x0eR\x04mqtt\x88\x01\x01\x124\n" +
-	"\bactivemq\x18! \x01(\v2\x13.conf.Data.ActiveMQH\x0fR\bactivemq\x88\x01\x01\x12(\n" +
-	"\x04nats\x18\" \x01(\v2\x0f.conf.Data.NATSH\x10R\x04nats\x88\x01\x01\x12%\n" +
-	"\x03nsq\x18# \x01(\v2\x0e.conf.Data.NSQH\x11R\x03nsq\x88\x01\x01\x12.\n" +
-	"\x06pulsar\x18$ \x01(\v2\x11.conf.Data.PulsarH\x12R\x06pulsar\x88\x01\x01\x124\n" +
-	"\brocketmq\x18& \x01(\v2\x13.conf.Data.RocketMQH\x13R\brocketmq\x88\x01\x01\x1a\xb2\x05\n" +
+	"opensearch\x88\x01\x01\x12=\n" +
+	"\vmeilisearch\x18\x14 \x01(\v2\x16.conf.Data.MeilisearchH\fR\vmeilisearch\x88\x01\x01\x127\n" +
+	"\ttypesense\x18\x15 \x01(\v2\x14.conf.Data.TypesenseH\rR\ttypesense\x88\x01\x01\x12.\n" +
+	"\x06milvus\x18\x16 \x01(\v2\x11.conf.Data.MilvusH\x0eR\x06milvus\x88\x01\x01\x12.\n" +
+	"\x06qdrant\x18\x17 \x01(\v2\x11.conf.Data.QdrantH\x0fR\x06qdrant\x88\x01\x01\x124\n" +
+	"\bweaviate\x18\x18 \x01(\v2\x13.conf.Data.WeaviateH\x10R\bweaviate\x88\x01\x01\x12.\n" +
+	"\x06chroma\x18\x19 \x01(\v2\x11.conf.Data.ChromaH\x11R\x06chroma\x88\x01\x01\x12+\n" +
+	"\x05neo4j\x18\x1a \x01(\v2\x10.conf.Data.Neo4jH\x12R\x05neo4j\x88\x01\x01\x12.\n" +
+	"\x06nebula\x18\x1b \x01(\v2\x11.conf.Data.NebulaH\x13R\x06nebula\x88\x01\x01\x12+\n" +
+	"\x05kafka\x18\x1e \x01(\v2\x10.conf.Data.KafkaH\x14R\x05kafka\x88\x01\x01\x124\n" +
+	"\brabbitmq\x18\x1f \x01(\v2\x13.conf.Data.RabbitMQH\x15R\brabbitmq\x88\x01\x01\x12(\n" +
+	"\x04mqtt\x18  \x01(\v2\x0f.conf.Data.MqttH\x16R\x04mqtt\x88\x01\x01\x124\n" +
+	"\bactivemq\x18! \x01(\v2\x13.conf.Data.ActiveMQH\x17R\bactivemq\x88\x01\x01\x12(\n" +
+	"\x04nats\x18\" \x01(\v2\x0f.conf.Data.NATSH\x18R\x04nats\x88\x01\x01\x12%\n" +
+	"\x03nsq\x18# \x01(\v2\x0e.conf.Data.NSQH\x19R\x03nsq\x88\x01\x01\x12.\n" +
+	"\x06pulsar\x18$ \x01(\v2\x11.conf.Data.PulsarH\x1aR\x06pulsar\x88\x01\x01\x124\n" +
+	"\brocketmq\x18& \x01(\v2\x13.conf.Data.RocketMQH\x1bR\brocketmq\x88\x01\x01\x1a\xb2\x05\n" +
 	"\bDatabase\x12\x16\n" +
 	"\x06driver\x18\x01 \x01(\tR\x06driver\x12\x16\n" +
 	"\x06source\x18\x02 \x01(\tR\x06source\x12\x18\n" +
@@ -2765,7 +3469,115 @@ const file_conf_v1_kratos_conf_data_proto_rawDesc = "" +
 	"\x15_max_idle_connectionsB\x17\n" +
 	"\x15_max_open_connectionsB\x1a\n" +
 	"\x18_connection_max_lifetimeB\x06\n" +
-	"\x04_tls\x1a\x8a\x03\n" +
+	"\x04_tls\x1a\xf8\x02\n" +
+	"\vMeilisearch\x12\x17\n" +
+	"\x04host\x18\x01 \x01(\tH\x00R\x04host\x88\x01\x01\x12\x1c\n" +
+	"\aapi_key\x18\x02 \x01(\tH\x01R\x06apiKey\x88\x01\x01\x12$\n" +
+	"\vprimary_key\x18\x03 \x01(\tH\x02R\n" +
+	"primaryKey\x88\x01\x01\x12)\n" +
+	"\x0ewait_for_write\x18\n" +
+	" \x01(\bH\x03R\fwaitForWrite\x88\x01\x01\x12C\n" +
+	"\rwait_interval\x18\v \x01(\v2\x19.google.protobuf.DurationH\x04R\fwaitInterval\x88\x01\x01\x12A\n" +
+	"\fwait_timeout\x18\f \x01(\v2\x19.google.protobuf.DurationH\x05R\vwaitTimeout\x88\x01\x01B\a\n" +
+	"\x05_hostB\n" +
+	"\n" +
+	"\b_api_keyB\x0e\n" +
+	"\f_primary_keyB\x11\n" +
+	"\x0f_wait_for_writeB\x10\n" +
+	"\x0e_wait_intervalB\x0f\n" +
+	"\r_wait_timeout\x1a\x88\x04\n" +
+	"\tTypesense\x12\x17\n" +
+	"\x04host\x18\x01 \x01(\tH\x00R\x04host\x88\x01\x01\x12&\n" +
+	"\fnearest_node\x18\x02 \x01(\tH\x01R\vnearestNode\x88\x01\x01\x12\x14\n" +
+	"\x05nodes\x18\x03 \x03(\tR\x05nodes\x12\x1c\n" +
+	"\aapi_key\x18\x04 \x01(\tH\x02R\x06apiKey\x88\x01\x01\x12$\n" +
+	"\vnum_retries\x18\n" +
+	" \x01(\x05H\x03R\n" +
+	"numRetries\x88\x01\x01\x12E\n" +
+	"\x0eretry_interval\x18\v \x01(\v2\x19.google.protobuf.DurationH\x04R\rretryInterval\x88\x01\x01\x12Q\n" +
+	"\x14healthcheck_interval\x18\f \x01(\v2\x19.google.protobuf.DurationH\x05R\x13healthcheckInterval\x88\x01\x01\x12M\n" +
+	"\x12connection_timeout\x18\r \x01(\v2\x19.google.protobuf.DurationH\x06R\x11connectionTimeout\x88\x01\x01B\a\n" +
+	"\x05_hostB\x0f\n" +
+	"\r_nearest_nodeB\n" +
+	"\n" +
+	"\b_api_keyB\x0e\n" +
+	"\f_num_retriesB\x11\n" +
+	"\x0f_retry_intervalB\x17\n" +
+	"\x15_healthcheck_intervalB\x15\n" +
+	"\x13_connection_timeout\x1a\xe3\x01\n" +
+	"\x06Milvus\x12\x1d\n" +
+	"\aaddress\x18\x01 \x01(\tH\x00R\aaddress\x88\x01\x01\x12\x1f\n" +
+	"\busername\x18\x02 \x01(\tH\x01R\busername\x88\x01\x01\x12\x1f\n" +
+	"\bpassword\x18\x03 \x01(\tH\x02R\bpassword\x88\x01\x01\x12\x1c\n" +
+	"\aapi_key\x18\x04 \x01(\tH\x03R\x06apiKey\x88\x01\x01\x12\x1c\n" +
+	"\adb_name\x18\x05 \x01(\tH\x04R\x06dbName\x88\x01\x01B\n" +
+	"\n" +
+	"\b_addressB\v\n" +
+	"\t_usernameB\v\n" +
+	"\t_passwordB\n" +
+	"\n" +
+	"\b_api_keyB\n" +
+	"\n" +
+	"\b_db_name\x1a\xca\x01\n" +
+	"\x06Qdrant\x12\x17\n" +
+	"\x04host\x18\x01 \x01(\tH\x00R\x04host\x88\x01\x01\x12\x17\n" +
+	"\x04port\x18\x02 \x01(\x05H\x01R\x04port\x88\x01\x01\x12\x1c\n" +
+	"\aapi_key\x18\x03 \x01(\tH\x02R\x06apiKey\x88\x01\x01\x12\x1c\n" +
+	"\ause_tls\x18\x04 \x01(\bH\x03R\x06useTls\x88\x01\x01\x12 \n" +
+	"\x03tls\x18F \x01(\v2\t.conf.TLSH\x04R\x03tls\x88\x01\x01B\a\n" +
+	"\x05_hostB\a\n" +
+	"\x05_portB\n" +
+	"\n" +
+	"\b_api_keyB\n" +
+	"\n" +
+	"\b_use_tlsB\x06\n" +
+	"\x04_tls\x1a\xcc\x01\n" +
+	"\bWeaviate\x12\x17\n" +
+	"\x04host\x18\x01 \x01(\tH\x00R\x04host\x88\x01\x01\x12\x1b\n" +
+	"\x06scheme\x18\x02 \x01(\tH\x01R\x06scheme\x88\x01\x01\x12:\n" +
+	"\aheaders\x18\x03 \x03(\v2 .conf.Data.Weaviate.HeadersEntryR\aheaders\x1a:\n" +
+	"\fHeadersEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\a\n" +
+	"\x05_hostB\t\n" +
+	"\a_scheme\x1a\xf0\x01\n" +
+	"\x06Chroma\x12\x17\n" +
+	"\x04host\x18\x01 \x01(\tH\x00R\x04host\x88\x01\x01\x12\x1c\n" +
+	"\aapi_key\x18\x02 \x01(\tH\x01R\x06apiKey\x88\x01\x01\x12\x1b\n" +
+	"\x06tenant\x18\x03 \x01(\tH\x02R\x06tenant\x88\x01\x01\x12\x1f\n" +
+	"\bdatabase\x18\x04 \x01(\tH\x03R\bdatabase\x88\x01\x01\x128\n" +
+	"\atimeout\x18\n" +
+	" \x01(\v2\x19.google.protobuf.DurationH\x04R\atimeout\x88\x01\x01B\a\n" +
+	"\x05_hostB\n" +
+	"\n" +
+	"\b_api_keyB\t\n" +
+	"\a_tenantB\v\n" +
+	"\t_databaseB\n" +
+	"\n" +
+	"\b_timeout\x1a\xa7\x01\n" +
+	"\x05Neo4j\x12\x15\n" +
+	"\x03uri\x18\x01 \x01(\tH\x00R\x03uri\x88\x01\x01\x12\x1f\n" +
+	"\busername\x18\x02 \x01(\tH\x01R\busername\x88\x01\x01\x12\x1f\n" +
+	"\bpassword\x18\x03 \x01(\tH\x02R\bpassword\x88\x01\x01\x12\x19\n" +
+	"\x05realm\x18\x04 \x01(\tH\x03R\x05realm\x88\x01\x01B\x06\n" +
+	"\x04_uriB\v\n" +
+	"\t_usernameB\v\n" +
+	"\t_passwordB\b\n" +
+	"\x06_realm\x1a\xae\x02\n" +
+	"\x06Nebula\x12\x14\n" +
+	"\x05hosts\x18\x01 \x03(\tR\x05hosts\x12\x1f\n" +
+	"\busername\x18\x02 \x01(\tH\x00R\busername\x88\x01\x01\x12\x1f\n" +
+	"\bpassword\x18\x03 \x01(\tH\x01R\bpassword\x88\x01\x01\x12\x19\n" +
+	"\x05space\x18\x04 \x01(\tH\x02R\x05space\x88\x01\x01\x128\n" +
+	"\atimeout\x18\n" +
+	" \x01(\v2\x19.google.protobuf.DurationH\x03R\atimeout\x88\x01\x01\x120\n" +
+	"\x12max_conn_pool_size\x18\v \x01(\x05H\x04R\x0fmaxConnPoolSize\x88\x01\x01B\v\n" +
+	"\t_usernameB\v\n" +
+	"\t_passwordB\b\n" +
+	"\x06_spaceB\n" +
+	"\n" +
+	"\b_timeoutB\x15\n" +
+	"\x13_max_conn_pool_size\x1a\x8a\x03\n" +
 	"\x05Kafka\x12\x1c\n" +
 	"\tendpoints\x18\x01 \x03(\tR\tendpoints\x12\x14\n" +
 	"\x05codec\x18\x02 \x01(\tR\x05codec\x12\x14\n" +
@@ -2825,7 +3637,16 @@ const file_conf_v1_kratos_conf_data_proto_rawDesc = "" +
 	"\n" +
 	"_snowflakeB\t\n" +
 	"\a_duckdbB\r\n" +
-	"\v_opensearchB\b\n" +
+	"\v_opensearchB\x0e\n" +
+	"\f_meilisearchB\f\n" +
+	"\n" +
+	"_typesenseB\t\n" +
+	"\a_milvusB\t\n" +
+	"\a_qdrantB\v\n" +
+	"\t_weaviateB\t\n" +
+	"\a_chromaB\b\n" +
+	"\x06_neo4jB\t\n" +
+	"\a_nebulaB\b\n" +
 	"\x06_kafkaB\v\n" +
 	"\t_rabbitmqB\a\n" +
 	"\x05_mqttB\v\n" +
@@ -2848,7 +3669,7 @@ func file_conf_v1_kratos_conf_data_proto_rawDescGZIP() []byte {
 	return file_conf_v1_kratos_conf_data_proto_rawDescData
 }
 
-var file_conf_v1_kratos_conf_data_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
+var file_conf_v1_kratos_conf_data_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
 var file_conf_v1_kratos_conf_data_proto_goTypes = []any{
 	(*Data)(nil),                  // 0: conf.Data
 	(*Data_Database)(nil),         // 1: conf.Data.Database
@@ -2862,18 +3683,27 @@ var file_conf_v1_kratos_conf_data_proto_goTypes = []any{
 	(*Data_Cassandra)(nil),        // 9: conf.Data.Cassandra
 	(*Data_Snowflake)(nil),        // 10: conf.Data.Snowflake
 	(*Data_DuckDB)(nil),           // 11: conf.Data.DuckDB
-	(*Data_Kafka)(nil),            // 12: conf.Data.Kafka
-	(*Data_RabbitMQ)(nil),         // 13: conf.Data.RabbitMQ
-	(*Data_Mqtt)(nil),             // 14: conf.Data.Mqtt
-	(*Data_ActiveMQ)(nil),         // 15: conf.Data.ActiveMQ
-	(*Data_NATS)(nil),             // 16: conf.Data.NATS
-	(*Data_NSQ)(nil),              // 17: conf.Data.NSQ
-	(*Data_Pulsar)(nil),           // 18: conf.Data.Pulsar
-	(*Data_RocketMQ)(nil),         // 19: conf.Data.RocketMQ
-	nil,                           // 20: conf.Data.MongoDB.AuthMechanismPropertiesEntry
-	(*Data_Doris_StreamLoad)(nil), // 21: conf.Data.Doris.StreamLoad
-	(*durationpb.Duration)(nil),   // 22: google.protobuf.Duration
-	(*TLS)(nil),                   // 23: conf.TLS
+	(*Data_Meilisearch)(nil),      // 12: conf.Data.Meilisearch
+	(*Data_Typesense)(nil),        // 13: conf.Data.Typesense
+	(*Data_Milvus)(nil),           // 14: conf.Data.Milvus
+	(*Data_Qdrant)(nil),           // 15: conf.Data.Qdrant
+	(*Data_Weaviate)(nil),         // 16: conf.Data.Weaviate
+	(*Data_Chroma)(nil),           // 17: conf.Data.Chroma
+	(*Data_Neo4J)(nil),            // 18: conf.Data.Neo4j
+	(*Data_Nebula)(nil),           // 19: conf.Data.Nebula
+	(*Data_Kafka)(nil),            // 20: conf.Data.Kafka
+	(*Data_RabbitMQ)(nil),         // 21: conf.Data.RabbitMQ
+	(*Data_Mqtt)(nil),             // 22: conf.Data.Mqtt
+	(*Data_ActiveMQ)(nil),         // 23: conf.Data.ActiveMQ
+	(*Data_NATS)(nil),             // 24: conf.Data.NATS
+	(*Data_NSQ)(nil),              // 25: conf.Data.NSQ
+	(*Data_Pulsar)(nil),           // 26: conf.Data.Pulsar
+	(*Data_RocketMQ)(nil),         // 27: conf.Data.RocketMQ
+	nil,                           // 28: conf.Data.MongoDB.AuthMechanismPropertiesEntry
+	(*Data_Doris_StreamLoad)(nil), // 29: conf.Data.Doris.StreamLoad
+	nil,                           // 30: conf.Data.Weaviate.HeadersEntry
+	(*durationpb.Duration)(nil),   // 31: google.protobuf.Duration
+	(*TLS)(nil),                   // 32: conf.TLS
 }
 var file_conf_v1_kratos_conf_data_proto_depIdxs = []int32{
 	1,  // 0: conf.Data.database:type_name -> conf.Data.Database
@@ -2887,64 +3717,81 @@ var file_conf_v1_kratos_conf_data_proto_depIdxs = []int32{
 	10, // 8: conf.Data.snowflake:type_name -> conf.Data.Snowflake
 	11, // 9: conf.Data.duckdb:type_name -> conf.Data.DuckDB
 	8,  // 10: conf.Data.opensearch:type_name -> conf.Data.OpenSearch
-	12, // 11: conf.Data.kafka:type_name -> conf.Data.Kafka
-	13, // 12: conf.Data.rabbitmq:type_name -> conf.Data.RabbitMQ
-	14, // 13: conf.Data.mqtt:type_name -> conf.Data.Mqtt
-	15, // 14: conf.Data.activemq:type_name -> conf.Data.ActiveMQ
-	16, // 15: conf.Data.nats:type_name -> conf.Data.NATS
-	17, // 16: conf.Data.nsq:type_name -> conf.Data.NSQ
-	18, // 17: conf.Data.pulsar:type_name -> conf.Data.Pulsar
-	19, // 18: conf.Data.rocketmq:type_name -> conf.Data.RocketMQ
-	22, // 19: conf.Data.Database.connection_max_lifetime:type_name -> google.protobuf.Duration
-	23, // 20: conf.Data.Redis.tls:type_name -> conf.TLS
-	22, // 21: conf.Data.Redis.dial_timeout:type_name -> google.protobuf.Duration
-	22, // 22: conf.Data.Redis.read_timeout:type_name -> google.protobuf.Duration
-	22, // 23: conf.Data.Redis.write_timeout:type_name -> google.protobuf.Duration
-	22, // 24: conf.Data.Redis.pool_timeout:type_name -> google.protobuf.Duration
-	22, // 25: conf.Data.Redis.conn_max_idle_time:type_name -> google.protobuf.Duration
-	22, // 26: conf.Data.Redis.conn_max_lifetime:type_name -> google.protobuf.Duration
-	22, // 27: conf.Data.Redis.min_retry_backoff:type_name -> google.protobuf.Duration
-	22, // 28: conf.Data.Redis.max_retry_backoff:type_name -> google.protobuf.Duration
-	20, // 29: conf.Data.MongoDB.auth_mechanism_properties:type_name -> conf.Data.MongoDB.AuthMechanismPropertiesEntry
-	22, // 30: conf.Data.MongoDB.connect_timeout:type_name -> google.protobuf.Duration
-	22, // 31: conf.Data.MongoDB.heartbeat_interval:type_name -> google.protobuf.Duration
-	22, // 32: conf.Data.MongoDB.local_threshold:type_name -> google.protobuf.Duration
-	22, // 33: conf.Data.MongoDB.max_conn_idle_time:type_name -> google.protobuf.Duration
-	22, // 34: conf.Data.MongoDB.max_staleness:type_name -> google.protobuf.Duration
-	22, // 35: conf.Data.MongoDB.server_selection_timeout:type_name -> google.protobuf.Duration
-	22, // 36: conf.Data.MongoDB.socket_timeout:type_name -> google.protobuf.Duration
-	22, // 37: conf.Data.MongoDB.timeout:type_name -> google.protobuf.Duration
-	23, // 38: conf.Data.MongoDB.tls:type_name -> conf.TLS
-	23, // 39: conf.Data.ClickHouse.tls:type_name -> conf.TLS
-	22, // 40: conf.Data.ClickHouse.dial_timeout:type_name -> google.protobuf.Duration
-	22, // 41: conf.Data.ClickHouse.read_timeout:type_name -> google.protobuf.Duration
-	22, // 42: conf.Data.ClickHouse.conn_max_lifetime:type_name -> google.protobuf.Duration
-	22, // 43: conf.Data.InfluxDB.write_timeout:type_name -> google.protobuf.Duration
-	22, // 44: conf.Data.InfluxDB.query_timeout:type_name -> google.protobuf.Duration
-	22, // 45: conf.Data.InfluxDB.idle_connection_timeout:type_name -> google.protobuf.Duration
-	23, // 46: conf.Data.InfluxDB.tls:type_name -> conf.TLS
-	22, // 47: conf.Data.Doris.connection_max_lifetime:type_name -> google.protobuf.Duration
-	21, // 48: conf.Data.Doris.stream_load:type_name -> conf.Data.Doris.StreamLoad
-	23, // 49: conf.Data.Doris.tls:type_name -> conf.TLS
-	22, // 50: conf.Data.ElasticSearch.discover_nodes_interval:type_name -> google.protobuf.Duration
-	23, // 51: conf.Data.ElasticSearch.tls:type_name -> conf.TLS
-	22, // 52: conf.Data.OpenSearch.discover_nodes_interval:type_name -> google.protobuf.Duration
-	23, // 53: conf.Data.OpenSearch.tls:type_name -> conf.TLS
-	22, // 54: conf.Data.Cassandra.connect_timeout:type_name -> google.protobuf.Duration
-	22, // 55: conf.Data.Cassandra.timeout:type_name -> google.protobuf.Duration
-	23, // 56: conf.Data.Cassandra.tls:type_name -> conf.TLS
-	23, // 57: conf.Data.Snowflake.tls:type_name -> conf.TLS
-	22, // 58: conf.Data.DuckDB.connection_max_lifetime:type_name -> google.protobuf.Duration
-	23, // 59: conf.Data.DuckDB.tls:type_name -> conf.TLS
-	22, // 60: conf.Data.Kafka.batch_timeout:type_name -> google.protobuf.Duration
-	22, // 61: conf.Data.Kafka.read_timeout:type_name -> google.protobuf.Duration
-	22, // 62: conf.Data.Kafka.write_timeout:type_name -> google.protobuf.Duration
-	22, // 63: conf.Data.Doris.StreamLoad.timeout:type_name -> google.protobuf.Duration
-	64, // [64:64] is the sub-list for method output_type
-	64, // [64:64] is the sub-list for method input_type
-	64, // [64:64] is the sub-list for extension type_name
-	64, // [64:64] is the sub-list for extension extendee
-	0,  // [0:64] is the sub-list for field type_name
+	12, // 11: conf.Data.meilisearch:type_name -> conf.Data.Meilisearch
+	13, // 12: conf.Data.typesense:type_name -> conf.Data.Typesense
+	14, // 13: conf.Data.milvus:type_name -> conf.Data.Milvus
+	15, // 14: conf.Data.qdrant:type_name -> conf.Data.Qdrant
+	16, // 15: conf.Data.weaviate:type_name -> conf.Data.Weaviate
+	17, // 16: conf.Data.chroma:type_name -> conf.Data.Chroma
+	18, // 17: conf.Data.neo4j:type_name -> conf.Data.Neo4j
+	19, // 18: conf.Data.nebula:type_name -> conf.Data.Nebula
+	20, // 19: conf.Data.kafka:type_name -> conf.Data.Kafka
+	21, // 20: conf.Data.rabbitmq:type_name -> conf.Data.RabbitMQ
+	22, // 21: conf.Data.mqtt:type_name -> conf.Data.Mqtt
+	23, // 22: conf.Data.activemq:type_name -> conf.Data.ActiveMQ
+	24, // 23: conf.Data.nats:type_name -> conf.Data.NATS
+	25, // 24: conf.Data.nsq:type_name -> conf.Data.NSQ
+	26, // 25: conf.Data.pulsar:type_name -> conf.Data.Pulsar
+	27, // 26: conf.Data.rocketmq:type_name -> conf.Data.RocketMQ
+	31, // 27: conf.Data.Database.connection_max_lifetime:type_name -> google.protobuf.Duration
+	32, // 28: conf.Data.Redis.tls:type_name -> conf.TLS
+	31, // 29: conf.Data.Redis.dial_timeout:type_name -> google.protobuf.Duration
+	31, // 30: conf.Data.Redis.read_timeout:type_name -> google.protobuf.Duration
+	31, // 31: conf.Data.Redis.write_timeout:type_name -> google.protobuf.Duration
+	31, // 32: conf.Data.Redis.pool_timeout:type_name -> google.protobuf.Duration
+	31, // 33: conf.Data.Redis.conn_max_idle_time:type_name -> google.protobuf.Duration
+	31, // 34: conf.Data.Redis.conn_max_lifetime:type_name -> google.protobuf.Duration
+	31, // 35: conf.Data.Redis.min_retry_backoff:type_name -> google.protobuf.Duration
+	31, // 36: conf.Data.Redis.max_retry_backoff:type_name -> google.protobuf.Duration
+	28, // 37: conf.Data.MongoDB.auth_mechanism_properties:type_name -> conf.Data.MongoDB.AuthMechanismPropertiesEntry
+	31, // 38: conf.Data.MongoDB.connect_timeout:type_name -> google.protobuf.Duration
+	31, // 39: conf.Data.MongoDB.heartbeat_interval:type_name -> google.protobuf.Duration
+	31, // 40: conf.Data.MongoDB.local_threshold:type_name -> google.protobuf.Duration
+	31, // 41: conf.Data.MongoDB.max_conn_idle_time:type_name -> google.protobuf.Duration
+	31, // 42: conf.Data.MongoDB.max_staleness:type_name -> google.protobuf.Duration
+	31, // 43: conf.Data.MongoDB.server_selection_timeout:type_name -> google.protobuf.Duration
+	31, // 44: conf.Data.MongoDB.socket_timeout:type_name -> google.protobuf.Duration
+	31, // 45: conf.Data.MongoDB.timeout:type_name -> google.protobuf.Duration
+	32, // 46: conf.Data.MongoDB.tls:type_name -> conf.TLS
+	32, // 47: conf.Data.ClickHouse.tls:type_name -> conf.TLS
+	31, // 48: conf.Data.ClickHouse.dial_timeout:type_name -> google.protobuf.Duration
+	31, // 49: conf.Data.ClickHouse.read_timeout:type_name -> google.protobuf.Duration
+	31, // 50: conf.Data.ClickHouse.conn_max_lifetime:type_name -> google.protobuf.Duration
+	31, // 51: conf.Data.InfluxDB.write_timeout:type_name -> google.protobuf.Duration
+	31, // 52: conf.Data.InfluxDB.query_timeout:type_name -> google.protobuf.Duration
+	31, // 53: conf.Data.InfluxDB.idle_connection_timeout:type_name -> google.protobuf.Duration
+	32, // 54: conf.Data.InfluxDB.tls:type_name -> conf.TLS
+	31, // 55: conf.Data.Doris.connection_max_lifetime:type_name -> google.protobuf.Duration
+	29, // 56: conf.Data.Doris.stream_load:type_name -> conf.Data.Doris.StreamLoad
+	32, // 57: conf.Data.Doris.tls:type_name -> conf.TLS
+	31, // 58: conf.Data.ElasticSearch.discover_nodes_interval:type_name -> google.protobuf.Duration
+	32, // 59: conf.Data.ElasticSearch.tls:type_name -> conf.TLS
+	31, // 60: conf.Data.OpenSearch.discover_nodes_interval:type_name -> google.protobuf.Duration
+	32, // 61: conf.Data.OpenSearch.tls:type_name -> conf.TLS
+	31, // 62: conf.Data.Cassandra.connect_timeout:type_name -> google.protobuf.Duration
+	31, // 63: conf.Data.Cassandra.timeout:type_name -> google.protobuf.Duration
+	32, // 64: conf.Data.Cassandra.tls:type_name -> conf.TLS
+	32, // 65: conf.Data.Snowflake.tls:type_name -> conf.TLS
+	31, // 66: conf.Data.DuckDB.connection_max_lifetime:type_name -> google.protobuf.Duration
+	32, // 67: conf.Data.DuckDB.tls:type_name -> conf.TLS
+	31, // 68: conf.Data.Meilisearch.wait_interval:type_name -> google.protobuf.Duration
+	31, // 69: conf.Data.Meilisearch.wait_timeout:type_name -> google.protobuf.Duration
+	31, // 70: conf.Data.Typesense.retry_interval:type_name -> google.protobuf.Duration
+	31, // 71: conf.Data.Typesense.healthcheck_interval:type_name -> google.protobuf.Duration
+	31, // 72: conf.Data.Typesense.connection_timeout:type_name -> google.protobuf.Duration
+	32, // 73: conf.Data.Qdrant.tls:type_name -> conf.TLS
+	30, // 74: conf.Data.Weaviate.headers:type_name -> conf.Data.Weaviate.HeadersEntry
+	31, // 75: conf.Data.Chroma.timeout:type_name -> google.protobuf.Duration
+	31, // 76: conf.Data.Nebula.timeout:type_name -> google.protobuf.Duration
+	31, // 77: conf.Data.Kafka.batch_timeout:type_name -> google.protobuf.Duration
+	31, // 78: conf.Data.Kafka.read_timeout:type_name -> google.protobuf.Duration
+	31, // 79: conf.Data.Kafka.write_timeout:type_name -> google.protobuf.Duration
+	31, // 80: conf.Data.Doris.StreamLoad.timeout:type_name -> google.protobuf.Duration
+	81, // [81:81] is the sub-list for method output_type
+	81, // [81:81] is the sub-list for method input_type
+	81, // [81:81] is the sub-list for extension type_name
+	81, // [81:81] is the sub-list for extension extendee
+	0,  // [0:81] is the sub-list for field type_name
 }
 
 func init() { file_conf_v1_kratos_conf_data_proto_init() }
@@ -2965,14 +3812,22 @@ func file_conf_v1_kratos_conf_data_proto_init() {
 	file_conf_v1_kratos_conf_data_proto_msgTypes[9].OneofWrappers = []any{}
 	file_conf_v1_kratos_conf_data_proto_msgTypes[10].OneofWrappers = []any{}
 	file_conf_v1_kratos_conf_data_proto_msgTypes[11].OneofWrappers = []any{}
-	file_conf_v1_kratos_conf_data_proto_msgTypes[21].OneofWrappers = []any{}
+	file_conf_v1_kratos_conf_data_proto_msgTypes[12].OneofWrappers = []any{}
+	file_conf_v1_kratos_conf_data_proto_msgTypes[13].OneofWrappers = []any{}
+	file_conf_v1_kratos_conf_data_proto_msgTypes[14].OneofWrappers = []any{}
+	file_conf_v1_kratos_conf_data_proto_msgTypes[15].OneofWrappers = []any{}
+	file_conf_v1_kratos_conf_data_proto_msgTypes[16].OneofWrappers = []any{}
+	file_conf_v1_kratos_conf_data_proto_msgTypes[17].OneofWrappers = []any{}
+	file_conf_v1_kratos_conf_data_proto_msgTypes[18].OneofWrappers = []any{}
+	file_conf_v1_kratos_conf_data_proto_msgTypes[19].OneofWrappers = []any{}
+	file_conf_v1_kratos_conf_data_proto_msgTypes[29].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_conf_v1_kratos_conf_data_proto_rawDesc), len(file_conf_v1_kratos_conf_data_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   22,
+			NumMessages:   31,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -24,7 +24,7 @@
 ## 项目亮点
 
 - **统一引导入口**：封装配置加载、日志初始化、服务注册、链路追踪等全流程，一行代码启动微服务
-- **九大数据库引擎**：原生支持 ClickHouse、Doris、Elasticsearch、OpenSearch、MongoDB、InfluxDB、Cassandra、Ent、GORM 等主流数据库
+- **十七大数据库引擎**：原生支持 ClickHouse、Doris、Elasticsearch、OpenSearch、Meilisearch、Typesense、Milvus、Qdrant、Weaviate、Chroma、Neo4j、NebulaGraph、MongoDB、InfluxDB、Cassandra、Ent、GORM 等主流数据库
 - **七大注册中心**：集成 Consul、Etcd、Nacos、Zookeeper、Eureka、Polaris、ServiceComb 等主流服务发现组件
 - **六大远程配置中心**：支持 Apollo、Consul、Etcd、Nacos、Polaris、Kubernetes ConfigMap 远程配置管理
 - **五大传输层**：内置 Kafka、Asynq、MCP、MQTT、SSE 等消息与流式传输组件
@@ -93,6 +93,14 @@ kratos-bootstrap/
 │   ├── doris/                          # Apache Doris（OLAP）
 │   ├── elasticsearch/                  # Elasticsearch（搜索引擎）
 │   ├── opensearch/                     # OpenSearch（搜索引擎）
+│   ├── meilisearch/                    # Meilisearch（搜索引擎）
+│   ├── typesense/                      # Typesense（搜索引擎）
+│   ├── milvus/                         # Milvus（向量数据库）
+│   ├── qdrant/                         # Qdrant（向量数据库）
+│   ├── weaviate/                       # Weaviate（向量数据库）
+│   ├── chroma/                         # Chroma（向量数据库）
+│   ├── neo4j/                          # Neo4j（图数据库）
+│   ├── nebula/                         # NebulaGraph（图数据库）
 │   ├── mongodb/                        # MongoDB（文档数据库）
 │   ├── influxdb/                       # InfluxDB（时序数据库）
 │   ├── cassandra/                      # Cassandra（宽列数据库）
@@ -174,6 +182,14 @@ kratos-bootstrap/
 | Apache Doris | OLAP | 高性能实时分析引擎 |
 | Elasticsearch | 搜索引擎 | 全文检索与日志分析 |
 | OpenSearch | 搜索引擎 | Elasticsearch 开源分支 |
+| Meilisearch | 搜索引擎 | 轻量级快速全文搜索引擎 |
+| Typesense | 搜索引擎 | 拼写容错高速搜索引擎 |
+| Milvus | 向量数据库 | 分布式向量检索与相似度搜索 |
+| Qdrant | 向量数据库 | 高性能 Rust 向量搜索引擎 |
+| Weaviate | 向量数据库 | AI 原生向量数据库 |
+| Chroma | 向量数据库 | 轻量级嵌入向量数据库 |
+| Neo4j | 图数据库 | 属性图数据库与 Cypher 查询 |
+| NebulaGraph | 图数据库 | 分布式图数据库与 nGQL 查询 |
 | MongoDB | 文档数据库 | 灵活的文档模型 |
 | InfluxDB | 时序数据库 | 时序数据存储与查询 |
 | Cassandra | 宽列数据库 | 高可用分布式存储 |

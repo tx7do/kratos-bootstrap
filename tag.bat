@@ -1,4 +1,4 @@
-git tag api/v0.0.45 --force
+git tag api/v0.0.46 --force
 
 git tag cache/redis/v0.1.2 --force
 git tag rpc/v0.1.3 --force
@@ -16,6 +16,14 @@ git tag database/elasticsearch/v0.1.6 --force
 git tag database/cassandra/v0.1.3 --force
 git tag database/doris/v0.1.3 --force
 git tag database/opensearch/v0.1.2 --force
+git tag database/meilisearch/v0.0.1 --force
+git tag database/typesense/v0.0.1 --force
+git tag database/milvus/v0.0.1 --force
+git tag database/qdrant/v0.0.1 --force
+git tag database/weaviate/v0.0.1 --force
+git tag database/chroma/v0.0.1 --force
+git tag database/neo4j/v0.0.1 --force
+git tag database/nebula/v0.0.1 --force
 
 git tag logger/v0.1.3 --force
 git tag logger/aliyun/v0.1.3 --force
@@ -65,6 +73,6 @@ git tag script_engine/source/s3/v0.0.2 --force
 
 git tag bootstrap/v0.1.17 --force
 
-git tag v0.7.0
+git tag v0.7.1
 
 git push origin --tags

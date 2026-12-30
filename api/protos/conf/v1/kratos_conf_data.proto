@@ -255,6 +255,85 @@ message Data {
     optional TLS tls = 70; // TLS配置
   }
 
+  // Meilisearch
+  message Meilisearch {
+    optional string host = 1; // 服务地址（含 scheme），例如 "http://127.0.0.1:7700"
+    optional string api_key = 2; // API Key（master key 或受限 key）
+    optional string primary_key = 3; // 模块级默认文档主键字段名（默认 "id"）
+
+    optional bool wait_for_write = 10; // 写入是否等待任务终态（默认 true）
+    optional google.protobuf.Duration wait_interval = 11; // 任务轮询间隔（默认 50ms）
+    optional google.protobuf.Duration wait_timeout = 12; // 等待任务终态超时时间（默认 30s）
+  }
+
+  // Typesense
+  message Typesense {
+    optional string host = 1; // 服务地址（含 scheme；单节点模式），例如 "http://127.0.0.1:8108"
+    optional string nearest_node = 2; // 就近节点地址
+    repeated string nodes = 3; // 多节点地址列表（集群模式；与 host 互斥，优先 nodes）
+    optional string api_key = 4; // API Key
+
+    optional int32 num_retries = 10; // 请求重试次数
+    optional google.protobuf.Duration retry_interval = 11; // 重试间隔
+    optional google.protobuf.Duration healthcheck_interval = 12; // 节点健康检查间隔
+    optional google.protobuf.Duration connection_timeout = 13; // 连接超时时间
+  }
+
+  // Milvus
+  message Milvus {
+    optional string address = 1; // 服务地址，例如 "localhost:19530"
+    optional string username = 2; // 用户名
+    optional string password = 3; // 密码
+    optional string api_key = 4; // API Key
+    optional string db_name = 5; // 数据库名称
+  }
+
+  // Qdrant
+  message Qdrant {
+    optional string host = 1; // 主机地址，例如 "localhost"
+    optional int32 port = 2; // gRPC 端口，例如 6334
+    optional string api_key = 3; // API Key
+    optional bool use_tls = 4; // 是否启用 TLS
+
+    optional TLS tls = 70; // TLS配置
+  }
+
+  // Weaviate
+  message Weaviate {
+    optional string host = 1; // 服务地址，例如 "localhost:8080"
+    optional string scheme = 2; // 协议：http、https
+    map<string, string> headers = 3; // 自定义请求头（如鉴权头）
+  }
+
+  // Chroma
+  message Chroma {
+    optional string host = 1; // 服务地址（含 scheme），例如 "http://127.0.0.1:8000"
+    optional string api_key = 2; // Bearer API Key
+    optional string tenant = 3; // 工作租户（默认 "default_tenant"）
+    optional string database = 4; // 工作数据库（默认 "default_database"）
+
+    optional google.protobuf.Duration timeout = 10; // 请求超时时间
+  }
+
+  // Neo4j
+  message Neo4j {
+    optional string uri = 1; // 连接 URI，例如 "bolt://localhost:7687"
+    optional string username = 2; // 用户名
+    optional string password = 3; // 密码
+    optional string realm = 4; // 认证域
+  }
+
+  // NebulaGraph
+  message Nebula {
+    repeated string hosts = 1; // 服务地址列表，例如 ["127.0.0.1:9669"]
+    optional string username = 2; // 用户名
+    optional string password = 3; // 密码
+    optional string space = 4; // 工作图空间
+
+    optional google.protobuf.Duration timeout = 10; // 连接/读超时时间
+    optional int32 max_conn_pool_size = 11; // 连接池上限
+  }
+
   // Kafka
   message Kafka {
     repeated string endpoints = 1; // 对端网络地址
@@ -337,6 +416,14 @@ message Data {
   optional Snowflake snowflake = 17; // Snowflake数据库
   optional DuckDB duckdb = 18; // DuckDB数据库
   optional OpenSearch opensearch = 19; // OpenSearch数据库
+  optional Meilisearch meilisearch = 20; // Meilisearch搜索引擎
+  optional Typesense typesense = 21; // Typesense搜索引擎
+  optional Milvus milvus = 22; // Milvus向量数据库
+  optional Qdrant qdrant = 23; // Qdrant向量数据库
+  optional Weaviate weaviate = 24; // Weaviate向量数据库
+  optional Chroma chroma = 25; // Chroma向量数据库
+  optional Neo4j neo4j = 26; // Neo4j图数据库
+  optional Nebula nebula = 27; // NebulaGraph图数据库
 
   // Message Queue
 
