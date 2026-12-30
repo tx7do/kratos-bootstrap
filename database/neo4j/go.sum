@@ -8,8 +8,8 @@ github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWD
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
 github.com/tx7do/go-crud/neo4j v0.0.3 h1:m/L7S6jprK+Pbz764Hi7IvAzAoiV+FOxVB+lumEIZfk=
 github.com/tx7do/go-crud/neo4j v0.0.3/go.mod h1:R+vW8KL6wanRWQ1RaVFvp0jj9y4zvcRTOR7OGbBKxLw=
-github.com/tx7do/go-crud/viewer v0.0.9 h1:0yNjgijY6cTumw5DrBhwroNrKLDeE/Bldl6OH/EC7is=
-github.com/tx7do/go-crud/viewer v0.0.9/go.mod h1:t5MGistb4OfREu9aMj85eeYJqswnNpFRWgbL4nHTXiY=
+github.com/tx7do/go-crud/viewer v0.0.10 h1:18lzHk7o+GDQs2rh3rEm3AWrV7tajJig2CR9e3aesBs=
+github.com/tx7do/go-crud/viewer v0.0.10/go.mod h1:t5MGistb4OfREu9aMj85eeYJqswnNpFRWgbL4nHTXiY=
 github.com/tx7do/go-utils/mapper v0.0.4 h1:dZE5m7jT+gVI+ZEzuKRq9w1BBci4Vkw2QMEg9TQ1fec=
 github.com/tx7do/go-utils/mapper v0.0.4/go.mod h1:zziBbtoqCt8pRw+jmK9Ic9sRD7a2yCLWG40Hy2UCSCs=
 github.com/tx7do/go-wind v0.0.3 h1:w28QBX73mG8oGlPQ6kIsC84QL7AUy4xmR0IlVWZNfFI=

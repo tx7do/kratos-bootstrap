@@ -5,7 +5,7 @@ go 1.24.6
 replace github.com/tx7do/kratos-bootstrap/api => ../../api
 
 require (
-	github.com/sashabaranov/go-openai v1.42.0
+	github.com/sashabaranov/go-openai v1.44.0
 	github.com/tx7do/kratos-bootstrap/api v0.0.45
 )
 

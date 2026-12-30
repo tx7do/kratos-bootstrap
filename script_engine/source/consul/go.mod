@@ -8,8 +8,8 @@ replace (
 )
 
 require (
-	github.com/tx7do/go-scripts v0.0.8
-	github.com/tx7do/kratos-bootstrap/api v0.0.45
+	github.com/tx7do/go-scripts v0.2.1
+	github.com/tx7do/kratos-bootstrap/api v0.0.46
 	github.com/tx7do/kratos-bootstrap/script_engine v0.0.7
 )
 

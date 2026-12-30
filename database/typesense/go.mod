@@ -21,9 +21,9 @@ require (
 	github.com/google/gnostic-models v0.7.3 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/jinzhu/copier v0.4.0 // indirect
-	github.com/oapi-codegen/runtime v1.1.1 // indirect
+	github.com/oapi-codegen/runtime v1.11.0 // indirect
 	github.com/sony/gobreaker v1.0.0 // indirect
-	github.com/tx7do/go-crud/api v0.0.7 // indirect
+	github.com/tx7do/go-crud/api v0.0.8 // indirect
 	github.com/tx7do/go-crud/pagination v0.1.1 // indirect
 	github.com/tx7do/go-crud/viewer v0.0.10 // indirect
 	github.com/tx7do/go-utils v1.1.46 // indirect
@@ -32,8 +32,8 @@ require (
 	github.com/tx7do/go-wind-plugins/encoding/json v0.0.1 // indirect
 	github.com/typesense/typesense-go/v4 v4.0.0-rc.2 // indirect
 	go.einride.tech/aip v0.87.0 // indirect
-	go.opentelemetry.io/otel v1.46.0 // indirect
-	go.opentelemetry.io/otel/trace v1.46.0 // indirect
+	go.opentelemetry.io/otel v1.48.0 // indirect
+	go.opentelemetry.io/otel/trace v1.48.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20261221170044-6871568f69e5 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261221170044-6871568f69e5 // indirect
